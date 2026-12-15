@@ -1,0 +1,12 @@
+.DS_Store
+build/
+cmake-build-*/
+*.o
+*.a
+*.dylib
+*.so
+*.dll
+*.exe
+__pycache__/
+.Rhistory
+.Rproj.user/

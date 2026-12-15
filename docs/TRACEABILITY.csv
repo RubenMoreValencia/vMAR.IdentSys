@@ -1,0 +1,9 @@
+requirement_id,requirement,implementation,evidence,exclusions
+IS-H01-01,Minimize bounded nonlinear least squares,src/identsys.c:vmar_identsys_fit,tests/test_identsys.c,General optimization outside parameter fitting
+IS-H01-02,Consume predictions and analytic sensitivities from callback,include/vmar_identsys/identsys.h:vmar_identsys_model_evaluate_fn,tests/test_identsys.c,No autodiff or model training
+IS-H01-03,Independent parameter state input output dimensions,include/vmar_identsys/identsys.h dataset and problem structs,tests/test_identsys.c,No fixed state-space order
+IS-H01-04,Keep validation separate from fitting,src/identsys.c post-fit evaluation,tests/test_identsys.c,Validation data do not affect objective
+IS-H01-05,Report normalized aggregate and per-output metrics,src/identsys.c:metrics_compute,tests/test_identsys.c,No universal acceptance threshold
+IS-H01-06,Estimate local sensitivity rank,src/identsys.c QRCP and QR rank call,tests/test_identsys.c,No claim of global identifiability
+IS-H01-07,Use caller-owned memory and no persistent state,workspace API,tests/test_identsys.c,Caller owns memory and callback concurrency
+IS-H01-08,Commit fit outputs only on successful completion,src/identsys.c transactional result commit,tests/test_identsys.c,Callback context side effects cannot be rolled back

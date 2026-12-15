@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.21)
+project(identsys_external_consumer LANGUAGES C)
+find_package(vMARIdentSys CONFIG REQUIRED)
+add_executable(identsys_external_consumer main.c)
+target_link_libraries(identsys_external_consumer PRIVATE vmar::identsys m)
